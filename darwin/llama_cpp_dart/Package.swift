@@ -37,8 +37,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: "llama",
-            url: "https://github.com/netdur/llama_cpp_dart/releases/download/v0.9.0-dev.13/llama-xcframework.zip",
-            checksum: "06158b58aa328e98410858e946e6eadce0844ceb0a076608cf81a27d8215126c"
+            url: "https://github.com/PradyX/llama_cpp_dart/releases/download/v0.9.0-dev.14/llama-xcframework.zip",
+            checksum: "671fab7e165a1b59f2b0c8df56dd44b5904f4fb679b97fc04dfd455ecc8a2552"
         ),
     ]
 )
