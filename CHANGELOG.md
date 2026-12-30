@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.9.0-dev.14 — llama.cpp v1.2.0
+
+Native rebuild required — `src/llama.cpp` moved `7258196b` (tag `b13023`,
+llama.cpp 1.1.1-dev) → `7b923e60` (tag `v1.2.0`, llama.cpp 1.2.0 / ggml
+1.3.0), 345 upstream commits.
+
+### Added
+
+- **New model architectures**: Clef2, Cohere-ASR-v2 and Bienenelfe1 (the
+  renamed Kolibri family) are now supported.
+- **Bindings regenerated** from the v1.2.0 headers: `llama_model_n_layer_swa`,
+  `MTMD_GEN_AUDIO_TYPE_REVERB`, and the newer ggml scheduler and allocator
+  entry points.
+
+### Changed
+
+- Upstream deprecates the old `llama_batch` API in favour of `llama_batch_ext`;
+  this binding keeps the existing batch path for now.
+
 ## 0.9.0-dev.13 — llama.cpp b13023, multimodal tokenization fix, in-memory KV snapshots
 
 Native rebuild required — `src/llama.cpp` moved `afeebe10` (tag `b10182`) →

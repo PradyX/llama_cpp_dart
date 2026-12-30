@@ -11,16 +11,16 @@ final class LlamaVersion {
 
   /// Version of the `llama_cpp_dart` package itself, mirroring
   /// `pubspec.yaml`.
-  static const String package = '0.9.0-dev.13';
+  static const String package = '0.9.0-dev.14';
 
   /// Full SHA of the `src/llama.cpp` submodule the native artifacts
   /// in this release were built against.
   static const String llamaCppCommit =
-      '7258196bf3df9cd7d78e8a00111f5412cf8c55da';
+      '7b923e60af99239b876f33c192b736623ab573cf';
 
   /// Author/committer date of [llamaCppCommit] in ISO-8601 form.
   /// Reproducible across machines (does not depend on local clock).
-  static const String llamaCppCommitDate = '2026-12-05T14:22:00-08:00';
+  static const String llamaCppCommitDate = '2026-12-16T12:23:06+02:00';
 
   /// Runtime call to `llama_print_system_info()`. Returns a string with
   /// llama.cpp build date, compiler flags, and enabled backends — useful

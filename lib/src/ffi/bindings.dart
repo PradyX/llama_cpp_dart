@@ -23,12 +23,12 @@ class LlamaBindings {
 
   int __snprintf_chk(
     ffi.Pointer<ffi.Char> arg0,
-    int __maxlen,
+    int arg1,
     int arg2,
     int arg3,
     ffi.Pointer<ffi.Char> arg4,
   ) {
-    return ___snprintf_chk(arg0, __maxlen, arg2, arg3, arg4);
+    return ___snprintf_chk(arg0, arg1, arg2, arg3, arg4);
   }
 
   late final ___snprintf_chkPtr =
@@ -143,13 +143,13 @@ class LlamaBindings {
 
   int __vsnprintf_chk(
     ffi.Pointer<ffi.Char> arg0,
-    int __maxlen,
+    int arg1,
     int arg2,
     int arg3,
     ffi.Pointer<ffi.Char> arg4,
     va_list arg5,
   ) {
-    return ___vsnprintf_chk(arg0, __maxlen, arg2, arg3, arg4, arg5);
+    return ___vsnprintf_chk(arg0, arg1, arg2, arg3, arg4, arg5);
   }
 
   late final ___vsnprintf_chkPtr =
@@ -340,9 +340,9 @@ class LlamaBindings {
 
   ffi.Pointer<ffi.Char> fgetln(
     ffi.Pointer<FILE> arg0,
-    ffi.Pointer<ffi.Size> __len,
+    ffi.Pointer<ffi.Size> arg1,
   ) {
-    return _fgetln(arg0, __len);
+    return _fgetln(arg0, arg1);
   }
 
   late final _fgetlnPtr =
@@ -374,10 +374,10 @@ class LlamaBindings {
 
   ffi.Pointer<ffi.Char> fgets(
     ffi.Pointer<ffi.Char> arg0,
-    int __size,
+    int arg1,
     ffi.Pointer<FILE> arg2,
   ) {
-    return _fgets(arg0, __size, arg2);
+    return _fgets(arg0, arg1, arg2);
   }
 
   late final _fgetsPtr =
@@ -2848,6 +2848,17 @@ class LlamaBindings {
             bool Function(ggml_backend_sched_t, ffi.Pointer<ggml_cgraph>)
           >();
 
+  bool ggml_backend_sched_can_reuse(ggml_backend_sched_t sched) {
+    return _ggml_backend_sched_can_reuse(sched);
+  }
+
+  late final _ggml_backend_sched_can_reusePtr =
+      _lookup<ffi.NativeFunction<ffi.Bool Function(ggml_backend_sched_t)>>(
+        'ggml_backend_sched_can_reuse',
+      );
+  late final _ggml_backend_sched_can_reuse = _ggml_backend_sched_can_reusePtr
+      .asFunction<bool Function(ggml_backend_sched_t)>();
+
   void ggml_backend_sched_free(ggml_backend_sched_t sched) {
     return _ggml_backend_sched_free(sched);
   }
@@ -3055,6 +3066,53 @@ class LlamaBindings {
   late final _ggml_backend_sched_new = _ggml_backend_sched_newPtr
       .asFunction<
         ggml_backend_sched_t Function(
+          ffi.Pointer<ggml_backend_t>,
+          ffi.Pointer<ggml_backend_buffer_type_t>,
+          int,
+          int,
+          bool,
+          bool,
+        )
+      >();
+
+  ggml_backend_sched_t ggml_backend_sched_new_child(
+    ggml_backend_sched_t parent,
+    ffi.Pointer<ggml_backend_t> backends,
+    ffi.Pointer<ggml_backend_buffer_type_t> bufts,
+    int n_backends,
+    int graph_size,
+    bool parallel,
+    bool op_offload,
+  ) {
+    return _ggml_backend_sched_new_child(
+      parent,
+      backends,
+      bufts,
+      n_backends,
+      graph_size,
+      parallel,
+      op_offload,
+    );
+  }
+
+  late final _ggml_backend_sched_new_childPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ggml_backend_sched_t Function(
+            ggml_backend_sched_t,
+            ffi.Pointer<ggml_backend_t>,
+            ffi.Pointer<ggml_backend_buffer_type_t>,
+            ffi.Int,
+            ffi.Size,
+            ffi.Bool,
+            ffi.Bool,
+          )
+        >
+      >('ggml_backend_sched_new_child');
+  late final _ggml_backend_sched_new_child = _ggml_backend_sched_new_childPtr
+      .asFunction<
+        ggml_backend_sched_t Function(
+          ggml_backend_sched_t,
           ffi.Pointer<ggml_backend_t>,
           ffi.Pointer<ggml_backend_buffer_type_t>,
           int,
@@ -6681,6 +6739,17 @@ class LlamaBindings {
   late final _ggml_gallocr_alloc_graph = _ggml_gallocr_alloc_graphPtr
       .asFunction<bool Function(ggml_gallocr_t, ffi.Pointer<ggml_cgraph>)>();
 
+  bool ggml_gallocr_can_reuse(ggml_gallocr_t galloc) {
+    return _ggml_gallocr_can_reuse(galloc);
+  }
+
+  late final _ggml_gallocr_can_reusePtr =
+      _lookup<ffi.NativeFunction<ffi.Bool Function(ggml_gallocr_t)>>(
+        'ggml_gallocr_can_reuse',
+      );
+  late final _ggml_gallocr_can_reuse = _ggml_gallocr_can_reusePtr
+      .asFunction<bool Function(ggml_gallocr_t)>();
+
   void ggml_gallocr_free(ggml_gallocr_t galloc) {
     return _ggml_gallocr_free(galloc);
   }
@@ -6713,6 +6782,17 @@ class LlamaBindings {
       >('ggml_gallocr_new');
   late final _ggml_gallocr_new = _ggml_gallocr_newPtr
       .asFunction<ggml_gallocr_t Function(ggml_backend_buffer_type_t)>();
+
+  ggml_gallocr_t ggml_gallocr_new_child(ggml_gallocr_t parent) {
+    return _ggml_gallocr_new_child(parent);
+  }
+
+  late final _ggml_gallocr_new_childPtr =
+      _lookup<ffi.NativeFunction<ggml_gallocr_t Function(ggml_gallocr_t)>>(
+        'ggml_gallocr_new_child',
+      );
+  late final _ggml_gallocr_new_child = _ggml_gallocr_new_childPtr
+      .asFunction<ggml_gallocr_t Function(ggml_gallocr_t)>();
 
   ggml_gallocr_t ggml_gallocr_new_n(
     ffi.Pointer<ggml_backend_buffer_type_t> bufts,
@@ -7342,6 +7422,17 @@ class LlamaBindings {
           ffi.Pointer<ggml_tensor>,
         )
       >();
+
+  ggml_type ggml_get_compute_type(ffi.Pointer<ggml_context> ctx) {
+    return ggml_type.fromValue(_ggml_get_compute_type(ctx));
+  }
+
+  late final _ggml_get_compute_typePtr =
+      _lookup<
+        ffi.NativeFunction<ffi.UnsignedInt Function(ffi.Pointer<ggml_context>)>
+      >('ggml_get_compute_type');
+  late final _ggml_get_compute_type = _ggml_get_compute_typePtr
+      .asFunction<int Function(ffi.Pointer<ggml_context>)>();
 
   ffi.Pointer<ffi.Void> ggml_get_data(ffi.Pointer<ggml_tensor> tensor) {
     return _ggml_get_data(tensor);
@@ -12624,6 +12715,19 @@ class LlamaBindings {
   late final _ggml_set_abort_callback = _ggml_set_abort_callbackPtr
       .asFunction<ggml_abort_callback_t Function(ggml_abort_callback_t)>();
 
+  void ggml_set_compute_type(ffi.Pointer<ggml_context> ctx, ggml_type type) {
+    return _ggml_set_compute_type(ctx, type.value);
+  }
+
+  late final _ggml_set_compute_typePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<ggml_context>, ffi.UnsignedInt)
+        >
+      >('ggml_set_compute_type');
+  late final _ggml_set_compute_type = _ggml_set_compute_typePtr
+      .asFunction<void Function(ffi.Pointer<ggml_context>, int)>();
+
   ffi.Pointer<ggml_tensor> ggml_set_f32(
     ffi.Pointer<ggml_tensor> tensor,
     double value,
@@ -12893,6 +12997,19 @@ class LlamaBindings {
           ffi.Pointer<ggml_tensor>,
         )
       >();
+
+  void ggml_set_type(ffi.Pointer<ggml_tensor> tensor, ggml_type type) {
+    return _ggml_set_type(tensor, type.value);
+  }
+
+  late final _ggml_set_typePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<ggml_tensor>, ffi.UnsignedInt)
+        >
+      >('ggml_set_type');
+  late final _ggml_set_type = _ggml_set_typePtr
+      .asFunction<void Function(ffi.Pointer<ggml_tensor>, int)>();
 
   ffi.Pointer<ggml_tensor> ggml_set_zero(ffi.Pointer<ggml_tensor> tensor) {
     return _ggml_set_zero(tensor);
@@ -16571,6 +16688,7 @@ class LlamaBindings {
   /// @param text The char pointer must be large enough to hold the resulting text.
   /// @return Returns the number of chars/bytes on success, no more than text_len_max.
   /// @return Returns a negative number on failure - the number of chars/bytes that would have been returned.
+  /// @return Returns INT32_MIN on overflow (e.g., detokenization result size exceeds int32_t limit)
   /// @param remove_special Allow to remove BOS and EOS tokens if model is configured to do so.
   /// @param unparse_special If true, special tokens are rendered in the output.
   int llama_detokenize(
@@ -17846,6 +17964,17 @@ class LlamaBindings {
         'llama_model_n_layer_nextn',
       );
   late final _llama_model_n_layer_nextn = _llama_model_n_layer_nextnPtr
+      .asFunction<int Function(ffi.Pointer<llama_model>)>();
+
+  int llama_model_n_layer_swa(ffi.Pointer<llama_model> model) {
+    return _llama_model_n_layer_swa(model);
+  }
+
+  late final _llama_model_n_layer_swaPtr =
+      _lookup<ffi.NativeFunction<ffi.Int32 Function(ffi.Pointer<llama_model>)>>(
+        'llama_model_n_layer_swa',
+      );
+  late final _llama_model_n_layer_swa = _llama_model_n_layer_swaPtr
       .asFunction<int Function(ffi.Pointer<llama_model>)>();
 
   int llama_model_n_params(ffi.Pointer<llama_model> model) {
@@ -22819,12 +22948,8 @@ class LlamaBindings {
   late final _setbuf = _setbufPtr
       .asFunction<void Function(ffi.Pointer<FILE>, ffi.Pointer<ffi.Char>)>();
 
-  void setbuffer(
-    ffi.Pointer<FILE> arg0,
-    ffi.Pointer<ffi.Char> arg1,
-    int __size,
-  ) {
-    return _setbuffer(arg0, arg1, __size);
+  void setbuffer(ffi.Pointer<FILE> arg0, ffi.Pointer<ffi.Char> arg1, int arg2) {
+    return _setbuffer(arg0, arg1, arg2);
   }
 
   late final _setbufferPtr =
@@ -22853,9 +22978,9 @@ class LlamaBindings {
     ffi.Pointer<FILE> arg0,
     ffi.Pointer<ffi.Char> arg1,
     int arg2,
-    int __size,
+    int arg3,
   ) {
-    return _setvbuf(arg0, arg1, arg2, __size);
+    return _setvbuf(arg0, arg1, arg2, arg3);
   }
 
   late final _setvbufPtr =
@@ -23373,8 +23498,6 @@ const int MAC_OS_VERSION_13_5 = 130500;
 
 const int MAC_OS_VERSION_13_6 = 130600;
 
-const int MAC_OS_VERSION_13_7 = 130700;
-
 const int MAC_OS_VERSION_14_0 = 140000;
 
 const int MAC_OS_VERSION_14_1 = 140100;
@@ -23387,43 +23510,11 @@ const int MAC_OS_VERSION_14_4 = 140400;
 
 const int MAC_OS_VERSION_14_5 = 140500;
 
-const int MAC_OS_VERSION_14_6 = 140600;
-
-const int MAC_OS_VERSION_14_7 = 140700;
-
 const int MAC_OS_VERSION_15_0 = 150000;
 
 const int MAC_OS_VERSION_15_1 = 150100;
 
 const int MAC_OS_VERSION_15_2 = 150200;
-
-const int MAC_OS_VERSION_15_3 = 150300;
-
-const int MAC_OS_VERSION_15_4 = 150400;
-
-const int MAC_OS_VERSION_15_5 = 150500;
-
-const int MAC_OS_VERSION_15_6 = 150600;
-
-const int MAC_OS_VERSION_16_0 = 160000;
-
-const int MAC_OS_VERSION_26_0 = 260000;
-
-const int MAC_OS_VERSION_26_1 = 260100;
-
-const int MAC_OS_VERSION_26_2 = 260200;
-
-const int MAC_OS_VERSION_26_3 = 260300;
-
-const int MAC_OS_VERSION_26_4 = 260400;
-
-const int MAC_OS_VERSION_26_5 = 260500;
-
-const int MAC_OS_VERSION_26_6 = 260600;
-
-const int MAC_OS_VERSION_27_0 = 270000;
-
-const int MAC_OS_VERSION_27_2 = 270200;
 
 const int MAC_OS_X_VERSION_10_0 = 1000;
 
@@ -23506,8 +23597,6 @@ const int RENAME_EXCL = 4;
 const int RENAME_NOFOLLOW_ANY = 16;
 
 const int RENAME_RESERVED1 = 8;
-
-const int RENAME_RESOLVE_BENEATH = 32;
 
 const int RENAME_SECLUDE = 1;
 
@@ -23656,49 +23745,15 @@ const int __API_TO_BE_DEPRECATED_DRIVERKIT = 100000;
 
 const int __API_TO_BE_DEPRECATED_IOS = 100000;
 
-const int __API_TO_BE_DEPRECATED_IOSAPPLICATIONEXTENSION = 100000;
-
-const int __API_TO_BE_DEPRECATED_KERNELKIT = 100000;
-
 const int __API_TO_BE_DEPRECATED_MACCATALYST = 100000;
-
-const int __API_TO_BE_DEPRECATED_MACCATALYSTAPPLICATIONEXTENSION = 100000;
 
 const int __API_TO_BE_DEPRECATED_MACOS = 100000;
 
-const int __API_TO_BE_DEPRECATED_MACOSAPPLICATIONEXTENSION = 100000;
-
 const int __API_TO_BE_DEPRECATED_TVOS = 100000;
-
-const int __API_TO_BE_DEPRECATED_TVOSAPPLICATIONEXTENSION = 100000;
 
 const int __API_TO_BE_DEPRECATED_VISIONOS = 100000;
 
-const int __API_TO_BE_DEPRECATED_VISIONOSAPPLICATIONEXTENSION = 100000;
-
 const int __API_TO_BE_DEPRECATED_WATCHOS = 100000;
-
-const int __API_TO_BE_DEPRECATED_WATCHOSAPPLICATIONEXTENSION = 100000;
-
-const String __AVAILABILITY_FILE = 'AvailabilityVersions.h';
-
-const int __AVAILABILITY_VERSIONS_VERSION_HASH = 93585900;
-
-const String __AVAILABILITY_VERSIONS_VERSION_STRING = 'Local';
-
-const int __BRIDGEOS_10_0 = 100000;
-
-const int __BRIDGEOS_10_1 = 100100;
-
-const int __BRIDGEOS_10_2 = 100200;
-
-const int __BRIDGEOS_10_3 = 100300;
-
-const int __BRIDGEOS_10_4 = 100400;
-
-const int __BRIDGEOS_10_5 = 100500;
-
-const int __BRIDGEOS_10_6 = 100600;
 
 const int __BRIDGEOS_2_0 = 20000;
 
@@ -23752,21 +23807,11 @@ const int __BRIDGEOS_8_4 = 80400;
 
 const int __BRIDGEOS_8_5 = 80500;
 
-const int __BRIDGEOS_8_6 = 80600;
-
 const int __BRIDGEOS_9_0 = 90000;
 
 const int __BRIDGEOS_9_1 = 90100;
 
 const int __BRIDGEOS_9_2 = 90200;
-
-const int __BRIDGEOS_9_3 = 90300;
-
-const int __BRIDGEOS_9_4 = 90400;
-
-const int __BRIDGEOS_9_5 = 90500;
-
-const int __BRIDGEOS_9_6 = 90600;
 
 const int __DARWIN_64_BIT_INO_T = 1;
 
@@ -23826,39 +23871,11 @@ const int __DRIVERKIT_23_4 = 230400;
 
 const int __DRIVERKIT_23_5 = 230500;
 
-const int __DRIVERKIT_23_6 = 230600;
-
 const int __DRIVERKIT_24_0 = 240000;
 
 const int __DRIVERKIT_24_1 = 240100;
 
 const int __DRIVERKIT_24_2 = 240200;
-
-const int __DRIVERKIT_24_3 = 240300;
-
-const int __DRIVERKIT_24_4 = 240400;
-
-const int __DRIVERKIT_24_5 = 240500;
-
-const int __DRIVERKIT_24_6 = 240600;
-
-const int __DRIVERKIT_25_0 = 250000;
-
-const int __DRIVERKIT_25_1 = 250100;
-
-const int __DRIVERKIT_25_2 = 250200;
-
-const int __DRIVERKIT_25_3 = 250300;
-
-const int __DRIVERKIT_25_4 = 250400;
-
-const int __DRIVERKIT_25_5 = 250500;
-
-const int __DRIVERKIT_25_6 = 250600;
-
-const int __DRIVERKIT_27_0 = 270000;
-
-const int __DRIVERKIT_27_2 = 270200;
 
 const int __ENABLE_LEGACY_MAC_AVAILABILITY = 1;
 
@@ -23914,6 +23931,8 @@ const int __IPHONE_14_2 = 140200;
 
 const int __IPHONE_14_3 = 140300;
 
+const int __IPHONE_14_4 = 140400;
+
 const int __IPHONE_14_5 = 140500;
 
 const int __IPHONE_14_6 = 140600;
@@ -23968,45 +23987,11 @@ const int __IPHONE_17_4 = 170400;
 
 const int __IPHONE_17_5 = 170500;
 
-const int __IPHONE_17_6 = 170600;
-
-const int __IPHONE_17_7 = 170700;
-
 const int __IPHONE_18_0 = 180000;
 
 const int __IPHONE_18_1 = 180100;
 
 const int __IPHONE_18_2 = 180200;
-
-const int __IPHONE_18_3 = 180300;
-
-const int __IPHONE_18_4 = 180400;
-
-const int __IPHONE_18_5 = 180500;
-
-const int __IPHONE_18_6 = 180600;
-
-const int __IPHONE_19_0 = 190000;
-
-const int __IPHONE_26_0 = 260000;
-
-const int __IPHONE_26_1 = 260100;
-
-const int __IPHONE_26_2 = 260200;
-
-const int __IPHONE_26_3 = 260300;
-
-const int __IPHONE_26_4 = 260400;
-
-const int __IPHONE_26_5 = 260500;
-
-const int __IPHONE_26_6 = 260600;
-
-const int __IPHONE_27_0 = 270000;
-
-const int __IPHONE_27_1 = 270100;
-
-const int __IPHONE_27_2 = 270200;
 
 const int __IPHONE_2_0 = 20000;
 
@@ -24168,8 +24153,6 @@ const int __MAC_13_5 = 130500;
 
 const int __MAC_13_6 = 130600;
 
-const int __MAC_13_7 = 130700;
-
 const int __MAC_14_0 = 140000;
 
 const int __MAC_14_1 = 140100;
@@ -24182,47 +24165,15 @@ const int __MAC_14_4 = 140400;
 
 const int __MAC_14_5 = 140500;
 
-const int __MAC_14_6 = 140600;
-
-const int __MAC_14_7 = 140700;
-
 const int __MAC_15_0 = 150000;
 
 const int __MAC_15_1 = 150100;
 
 const int __MAC_15_2 = 150200;
 
-const int __MAC_15_3 = 150300;
+const int __MAC_OS_X_VERSION_MAX_ALLOWED = 150200;
 
-const int __MAC_15_4 = 150400;
-
-const int __MAC_15_5 = 150500;
-
-const int __MAC_15_6 = 150600;
-
-const int __MAC_16_0 = 160000;
-
-const int __MAC_26_0 = 260000;
-
-const int __MAC_26_1 = 260100;
-
-const int __MAC_26_2 = 260200;
-
-const int __MAC_26_3 = 260300;
-
-const int __MAC_26_4 = 260400;
-
-const int __MAC_26_5 = 260500;
-
-const int __MAC_26_6 = 260600;
-
-const int __MAC_27_0 = 270000;
-
-const int __MAC_27_2 = 270200;
-
-const int __MAC_OS_X_VERSION_MAX_ALLOWED = 270200;
-
-const int __MAC_OS_X_VERSION_MIN_REQUIRED = 260000;
+const int __MAC_OS_X_VERSION_MIN_REQUIRED = 140000;
 
 const int __PTHREAD_ATTR_SIZE__ = 56;
 
@@ -24366,41 +24317,11 @@ const int __TVOS_17_4 = 170400;
 
 const int __TVOS_17_5 = 170500;
 
-const int __TVOS_17_6 = 170600;
-
 const int __TVOS_18_0 = 180000;
 
 const int __TVOS_18_1 = 180100;
 
 const int __TVOS_18_2 = 180200;
-
-const int __TVOS_18_3 = 180300;
-
-const int __TVOS_18_4 = 180400;
-
-const int __TVOS_18_5 = 180500;
-
-const int __TVOS_18_6 = 180600;
-
-const int __TVOS_19_0 = 190000;
-
-const int __TVOS_26_0 = 260000;
-
-const int __TVOS_26_1 = 260100;
-
-const int __TVOS_26_2 = 260200;
-
-const int __TVOS_26_3 = 260300;
-
-const int __TVOS_26_4 = 260400;
-
-const int __TVOS_26_5 = 260500;
-
-const int __TVOS_26_6 = 260600;
-
-const int __TVOS_27_0 = 270000;
-
-const int __TVOS_27_2 = 270200;
 
 const int __TVOS_9_0 = 90000;
 
@@ -24414,41 +24335,11 @@ const int __VISIONOS_1_1 = 10100;
 
 const int __VISIONOS_1_2 = 10200;
 
-const int __VISIONOS_1_3 = 10300;
-
-const int __VISIONOS_26_0 = 260000;
-
-const int __VISIONOS_26_1 = 260100;
-
-const int __VISIONOS_26_2 = 260200;
-
-const int __VISIONOS_26_3 = 260300;
-
-const int __VISIONOS_26_4 = 260400;
-
-const int __VISIONOS_26_5 = 260500;
-
-const int __VISIONOS_26_6 = 260600;
-
-const int __VISIONOS_27_0 = 270000;
-
-const int __VISIONOS_27_2 = 270200;
-
 const int __VISIONOS_2_0 = 20000;
 
 const int __VISIONOS_2_1 = 20100;
 
 const int __VISIONOS_2_2 = 20200;
-
-const int __VISIONOS_2_3 = 20300;
-
-const int __VISIONOS_2_4 = 20400;
-
-const int __VISIONOS_2_5 = 20500;
-
-const int __VISIONOS_2_6 = 20600;
-
-const int __VISIONOS_3_0 = 30000;
 
 const int __WATCHOS_10_0 = 100000;
 
@@ -24462,45 +24353,13 @@ const int __WATCHOS_10_4 = 100400;
 
 const int __WATCHOS_10_5 = 100500;
 
-const int __WATCHOS_10_6 = 100600;
-
-const int __WATCHOS_10_7 = 100700;
-
 const int __WATCHOS_11_0 = 110000;
 
 const int __WATCHOS_11_1 = 110100;
 
 const int __WATCHOS_11_2 = 110200;
 
-const int __WATCHOS_11_3 = 110300;
-
-const int __WATCHOS_11_4 = 110400;
-
-const int __WATCHOS_11_5 = 110500;
-
-const int __WATCHOS_11_6 = 110600;
-
-const int __WATCHOS_12_0 = 120000;
-
 const int __WATCHOS_1_0 = 10000;
-
-const int __WATCHOS_26_0 = 260000;
-
-const int __WATCHOS_26_1 = 260100;
-
-const int __WATCHOS_26_2 = 260200;
-
-const int __WATCHOS_26_3 = 260300;
-
-const int __WATCHOS_26_4 = 260400;
-
-const int __WATCHOS_26_5 = 260500;
-
-const int __WATCHOS_26_6 = 260600;
-
-const int __WATCHOS_27_0 = 270000;
-
-const int __WATCHOS_27_2 = 270200;
 
 const int __WATCHOS_2_0 = 20000;
 
@@ -24659,8 +24518,6 @@ typedef Dart__darwin_wctrans_t = int;
 typedef __darwin_wctype_t = __uint32_t;
 typedef __darwin_wint_t = ffi.Int;
 typedef Dart__darwin_wint_t = int;
-
-const int __has_bounds_safety_attributes = 0;
 
 const int __has_ptrcheck = 0;
 
@@ -25446,7 +25303,8 @@ enum ggml_ftype {
   GGML_FTYPE_MOSTLY_NVFP4(26),
   GGML_FTYPE_MOSTLY_Q1_0(27),
   GGML_FTYPE_MOSTLY_Q2_0(28),
-  GGML_FTYPE_MOSTLY_F8_E4M3(29);
+  GGML_FTYPE_MOSTLY_F8_E4M3(29),
+  GGML_FTYPE_MOSTLY_PTQ1_0(129);
 
   final int value;
   const ggml_ftype(this.value);
@@ -25481,6 +25339,7 @@ enum ggml_ftype {
     27 => GGML_FTYPE_MOSTLY_Q1_0,
     28 => GGML_FTYPE_MOSTLY_Q2_0,
     29 => GGML_FTYPE_MOSTLY_F8_E4M3,
+    129 => GGML_FTYPE_MOSTLY_PTQ1_0,
     _ => throw ArgumentError('Unknown value for ggml_ftype: $value'),
   };
 }
@@ -26306,7 +26165,8 @@ enum ggml_type {
   GGML_TYPE_Q1_0(41),
   GGML_TYPE_Q2_0(42),
   GGML_TYPE_F8_E4M3(43),
-  GGML_TYPE_COUNT(44);
+  GGML_TYPE_PTQ1_0(143),
+  GGML_TYPE_COUNT(144);
 
   final int value;
   const ggml_type(this.value);
@@ -26348,7 +26208,8 @@ enum ggml_type {
     41 => GGML_TYPE_Q1_0,
     42 => GGML_TYPE_Q2_0,
     43 => GGML_TYPE_F8_E4M3,
-    44 => GGML_TYPE_COUNT,
+    143 => GGML_TYPE_PTQ1_0,
+    144 => GGML_TYPE_COUNT,
     _ => throw ArgumentError('Unknown value for ggml_type: $value'),
   };
 }
@@ -26988,6 +26849,7 @@ enum llama_ftype {
   LLAMA_FTYPE_MOSTLY_Q1_0(40),
   LLAMA_FTYPE_MOSTLY_Q2_0(41),
   LLAMA_FTYPE_MOSTLY_F8_E4M3(42),
+  LLAMA_FTYPE_MOSTLY_PTQ1_0(143),
   LLAMA_FTYPE_GUESSED(1024);
 
   final int value;
@@ -27031,6 +26893,7 @@ enum llama_ftype {
     40 => LLAMA_FTYPE_MOSTLY_Q1_0,
     41 => LLAMA_FTYPE_MOSTLY_Q2_0,
     42 => LLAMA_FTYPE_MOSTLY_F8_E4M3,
+    143 => LLAMA_FTYPE_MOSTLY_PTQ1_0,
     1024 => LLAMA_FTYPE_GUESSED,
     _ => throw ArgumentError('Unknown value for llama_ftype: $value'),
   };
@@ -28308,7 +28171,8 @@ enum mtmd_gen_audio_type {
   MTMD_GEN_AUDIO_TYPE_MOSHI(11),
   MTMD_GEN_AUDIO_TYPE_KOKORO(12),
   MTMD_GEN_AUDIO_TYPE_TINY_VOCA(13),
-  MTMD_GEN_AUDIO_TYPE_VOXCPM2(14);
+  MTMD_GEN_AUDIO_TYPE_VOXCPM2(14),
+  MTMD_GEN_AUDIO_TYPE_REVERB(15);
 
   final int value;
   const mtmd_gen_audio_type(this.value);
@@ -28329,6 +28193,7 @@ enum mtmd_gen_audio_type {
     12 => MTMD_GEN_AUDIO_TYPE_KOKORO,
     13 => MTMD_GEN_AUDIO_TYPE_TINY_VOCA,
     14 => MTMD_GEN_AUDIO_TYPE_VOXCPM2,
+    15 => MTMD_GEN_AUDIO_TYPE_REVERB,
     _ => throw ArgumentError('Unknown value for mtmd_gen_audio_type: $value'),
   };
 }
@@ -28737,6 +28602,9 @@ enum mtmd_helper_gen_audio_outtype {
 
 final class mtmd_helper_init_opt extends ffi.Struct {
   external mtmd_helper_video_init_params video_params;
+
+  @ffi.Bool()
+  external bool audio_resample_sinc;
 }
 
 final class mtmd_helper_media_meta extends ffi.Struct {
@@ -28974,6 +28842,9 @@ final class mtmd_helper_video_init_params extends ffi.Struct {
 
   external ffi.Pointer<mtmd_helper_video_decoder> decoder;
 
+  @ffi.Bool()
+  external bool no_pixel_aspect;
+
   static ffi.Pointer<mtmd_helper_video_init_params> $allocate(
     ffi.Allocator $allocator, {
     required double fps_target,
@@ -28981,12 +28852,14 @@ final class mtmd_helper_video_init_params extends ffi.Struct {
     required int timestamp_interval_ms,
     required bool no_soundtrack,
     required ffi.Pointer<mtmd_helper_video_decoder> decoder,
+    required bool no_pixel_aspect,
   }) => $allocator<mtmd_helper_video_init_params>()
     ..ref.fps_target = fps_target
     ..ref.ffmpeg_bin_dir = ffmpeg_bin_dir
     ..ref.timestamp_interval_ms = timestamp_interval_ms
     ..ref.no_soundtrack = no_soundtrack
-    ..ref.decoder = decoder;
+    ..ref.decoder = decoder
+    ..ref.no_pixel_aspect = no_pixel_aspect;
 }
 
 final class mtmd_helper_video_stream_info extends ffi.Struct {
@@ -29005,6 +28878,12 @@ final class mtmd_helper_video_stream_info extends ffi.Struct {
   @ffi.Float()
   external double duration;
 
+  @ffi.Uint32()
+  external int stored_width;
+
+  @ffi.Uint32()
+  external int stored_height;
+
   static ffi.Pointer<mtmd_helper_video_stream_info> $allocate(
     ffi.Allocator $allocator, {
     required int width,
@@ -29012,12 +28891,16 @@ final class mtmd_helper_video_stream_info extends ffi.Struct {
     required double fps,
     required int n_frames,
     required double duration,
+    required int stored_width,
+    required int stored_height,
   }) => $allocator<mtmd_helper_video_stream_info>()
     ..ref.width = width
     ..ref.height = height
     ..ref.fps = fps
     ..ref.n_frames = n_frames
-    ..ref.duration = duration;
+    ..ref.duration = duration
+    ..ref.stored_width = stored_width
+    ..ref.stored_height = stored_height;
 }
 
 final class mtmd_image_tokens extends ffi.Opaque {}
